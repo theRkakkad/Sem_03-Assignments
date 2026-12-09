@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { products } from "@/lib/products";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -110,21 +111,28 @@ export default function ProductsPage({ searchParams }: ProductsPageProps) {
           </div>
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {["101", "123", "456"].map((id) => (
+            {products.map((product) => (
               <Link
-                key={id}
-                href={`/products/${id}`}
-                className="rounded-xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-emerald-300 hover:bg-emerald-50/40"
+                key={product.id}
+                href={`/products/${product.id}`}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-emerald-300 hover:bg-emerald-50/40"
               >
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                  Product #{id}
-                </p>
-                <h3 className="mt-1 text-base font-semibold text-slate-900">
-                  Sample Item {id}
-                </h3>
-                <p className="mt-1 text-sm text-slate-600">
-                  View <code>/products/{id}</code>
-                </p>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                    {product.brand} · {product.category}
+                  </p>
+                  <h3 className="mt-1 text-base font-semibold text-slate-900">
+                    {product.name}
+                  </h3>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
+                  <span className="text-sm font-semibold text-slate-900">
+                    ${product.price.toFixed(2)}
+                  </span>
+                  <span className="text-xs text-slate-500">
+                    /products/{product.id}
+                  </span>
+                </div>
               </Link>
             ))}
           </div>
