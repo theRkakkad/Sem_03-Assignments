@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import Navigation from "@/components/Navigation";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -54,13 +53,7 @@ async function SearchParamsDisplay({
 
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
-        <div className="mb-8 border-b border-slate-200 pb-6">
-          <Navigation />
-        </div>
-
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
+    <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
           <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
             Store Catalog &amp; Search Parameters
           </span>
@@ -135,8 +128,6 @@ export default function ProductsPage({ searchParams }: ProductsPageProps) {
               </Link>
             ))}
           </div>
-        </div>
       </div>
-    </main>
   );
 }
