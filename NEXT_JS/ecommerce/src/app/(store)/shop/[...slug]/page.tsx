@@ -1,15 +1,49 @@
+import { Suspense } from "react";
 import Link from "next/link";
 
 interface ShopCatchAllPageProps {
   params: Promise<{ slug: string[] }>;
 }
 
-export default async function ShopCatchAllPage({
+async function ShopSegmentsDisplay({
   params,
-}: ShopCatchAllPageProps) {
+}: {
+  params: ShopCatchAllPageProps["params"];
+}) {
   const { slug } = await params;
   const fullPath = `/shop/${slug.join("/")}`;
 
+  return (
+    <div className="mt-8 space-y-6">
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Complete Category Path
+        </p>
+        <p className="mt-1 font-mono text-lg font-semibold text-slate-900">
+          {fullPath}
+        </p>
+      </div>
+
+      <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
+        <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          Individual Segments ({slug.length})
+        </p>
+        <ol className="mt-3 flex flex-wrap gap-2">
+          {slug.map((segment, index) => (
+            <li
+              key={`${segment}-${index}`}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm text-slate-800"
+            >
+              [{index}] {segment}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+export default function ShopCatchAllPage({ params }: ShopCatchAllPageProps) {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
@@ -34,32 +68,15 @@ export default async function ShopCatchAllPage({
             named <code>slug</code>.
           </p>
 
-          <div className="mt-8 space-y-6">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Complete Category Path
-              </p>
-              <p className="mt-1 font-mono text-lg font-semibold text-slate-900">
-                {fullPath}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-                Individual Segments ({slug.length})
-              </p>
-              <ol className="mt-3 flex flex-wrap gap-2">
-                {slug.map((segment, index) => (
-                  <li
-                    key={`${segment}-${index}`}
-                    className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 font-mono text-sm text-slate-800"
-                  >
-                    [{index}] {segment}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+          <Suspense
+            fallback={
+              <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-500">
+                Loading shop segments...
+              </div>
+            }
+          >
+            <ShopSegmentsDisplay params={params} />
+          </Suspense>
 
           <div className="mt-6 flex flex-wrap gap-2">
             <Link

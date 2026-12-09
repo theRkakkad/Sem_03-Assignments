@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import BackButton from "@/components/BackButton";
 import Navigation from "@/components/Navigation";
 
@@ -5,11 +6,26 @@ interface ProductDetailPageProps {
   params: Promise<{ id: string }>;
 }
 
-export default async function ProductDetailPage({
+async function ProductIdDisplay({
   params,
-}: ProductDetailPageProps) {
+}: {
+  params: ProductDetailPageProps["params"];
+}) {
   const { id } = await params;
 
+  return (
+    <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        Received Product ID
+      </p>
+      <p className="mt-2 font-mono text-2xl font-bold text-slate-900">{id}</p>
+    </div>
+  );
+}
+
+export default function ProductDetailPage({
+  params,
+}: ProductDetailPageProps) {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
@@ -30,14 +46,15 @@ export default async function ProductDetailPage({
             page files.
           </p>
 
-          <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
-              Received Product ID
-            </p>
-            <p className="mt-2 font-mono text-2xl font-bold text-slate-900">
-              {id}
-            </p>
-          </div>
+          <Suspense
+            fallback={
+              <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
+                Loading product ID...
+              </div>
+            }
+          >
+            <ProductIdDisplay params={params} />
+          </Suspense>
         </div>
       </div>
     </main>

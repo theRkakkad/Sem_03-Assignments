@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -10,7 +11,7 @@ const navItems = [
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Navigation() {
+function NavigationLinks() {
   const pathname = usePathname();
 
   return (
@@ -36,5 +37,27 @@ export default function Navigation() {
         );
       })}
     </nav>
+  );
+}
+
+export default function Navigation() {
+  return (
+    <Suspense
+      fallback={
+        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-2">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+      }
+    >
+      <NavigationLinks />
+    </Suspense>
   );
 }
