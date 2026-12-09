@@ -3,11 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import {
-  createProductApi,
-  deleteProductApi,
-  fetchProductById,
-  updateProductApi,
-} from "@/lib/api";
+  createProductService,
+  deleteProductService,
+  getProductById,
+  replaceProductService,
+} from "@/lib/services/product.service";
 import { requireAdmin } from "@/lib/auth/admin";
 import { productSchema } from "@/lib/validations/product";
 
@@ -92,7 +92,7 @@ export async function createProduct(
   }
 
   try {
-    await createProductApi(validation.data);
+    await createProductService(validation.data);
   } catch {
     return {
       success: false,
@@ -122,7 +122,7 @@ export async function updateProduct(
   }
 
   try {
-    const existing = await fetchProductById(id);
+    const existing = await getProductById(id);
     if (!existing) {
       return {
         success: false,
@@ -149,7 +149,7 @@ export async function updateProduct(
   }
 
   try {
-    const updated = await updateProductApi(id, validation.data);
+    const updated = await replaceProductService(id, validation.data);
     if (!updated) {
       return {
         success: false,
@@ -184,7 +184,7 @@ export async function deleteProduct(
   }
 
   try {
-    const existing = await fetchProductById(id);
+    const existing = await getProductById(id);
     if (!existing) {
       return {
         success: false,
@@ -192,7 +192,7 @@ export async function deleteProduct(
       };
     }
 
-    const deleted = await deleteProductApi(id);
+    const deleted = await deleteProductService(id);
     if (!deleted) {
       return {
         success: false,

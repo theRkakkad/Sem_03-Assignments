@@ -25,4 +25,12 @@ export const productSchema = z.object({
     .url("Please enter a valid image URL"),
 });
 
+export const partialProductSchema = productSchema
+  .partial()
+  .strict()
+  .refine((data) => Object.keys(data).length > 0, {
+    message: "At least one field must be provided for update",
+  });
+
 export type ProductSchemaInput = z.infer<typeof productSchema>;
+export type PartialProductSchemaInput = z.infer<typeof partialProductSchema>;
