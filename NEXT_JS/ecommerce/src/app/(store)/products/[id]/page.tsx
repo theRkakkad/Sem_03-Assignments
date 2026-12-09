@@ -7,7 +7,14 @@ import InteractiveWrapper from "@/components/products/InteractiveWrapper";
 import ProductExtraInfo from "@/components/products/ProductExtraInfo";
 import QuantitySelector from "@/components/products/QuantitySelector";
 import VariantSelector from "@/components/products/VariantSelector";
-import { fetchProductById } from "@/lib/api";
+import { fetchProductById, fetchProducts } from "@/lib/api";
+
+export async function generateStaticParams() {
+  const result = await fetchProducts({ limit: "5" });
+  return result.data.map((product) => ({
+    id: String(product.id),
+  }));
+}
 
 interface ProductDetailPageProps {
   params: Promise<{ id: string }>;
