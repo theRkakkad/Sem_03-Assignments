@@ -49,6 +49,12 @@ export default function Footer() {
             >
               Terms
             </Link>
+            <Link
+              href="/admin/products"
+              className="text-slate-600 hover:text-slate-900"
+            >
+              Admin
+            </Link>
           </div>
         </div>
 
