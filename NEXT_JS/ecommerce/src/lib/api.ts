@@ -38,11 +38,17 @@ export async function fetchProducts(
   return response.json() as Promise<ProductsApiResponse>;
 }
 
-export async function fetchProductById(id: string): Promise<Product | null> {
+export async function fetchProductById(
+  id: string,
+  options?: { noStore?: boolean }
+): Promise<Product | null> {
   const baseUrl = getApiBaseUrl();
   const url = `${baseUrl}/products/${encodeURIComponent(id)}`;
 
-  const response = await fetch(url, { next: { revalidate: 60 } });
+  const response = await fetch(
+    url,
+    options?.noStore ? { cache: "no-store" } : { next: { revalidate: 60 } }
+  );
 
   if (response.status === 404) {
     return null;

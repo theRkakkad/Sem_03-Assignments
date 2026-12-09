@@ -32,7 +32,7 @@ function formatZodErrors(
 export async function GET(_request: NextRequest, context: RouteContext) {
   try {
     const { id } = await context.params;
-    const product = await getProductById(id);
+    const product = await getProductById(id, { noStore: true });
 
     if (!product) {
       return NextResponse.json(
@@ -103,7 +103,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     }
 
     const { id } = await context.params;
-    const existing = await getProductById(id);
+    const existing = await getProductById(id, { noStore: true });
     if (!existing) {
       return NextResponse.json(
         {
@@ -190,7 +190,7 @@ export async function PATCH(request: NextRequest, context: RouteContext) {
     }
 
     const { id } = await context.params;
-    const existing = await getProductById(id);
+    const existing = await getProductById(id, { noStore: true });
     if (!existing) {
       return NextResponse.json(
         {
@@ -241,7 +241,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     }
 
     const { id } = await context.params;
-    const existing = await getProductById(id);
+    const existing = await getProductById(id, { noStore: true });
     if (!existing) {
       return NextResponse.json(
         {
