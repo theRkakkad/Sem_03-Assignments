@@ -15,12 +15,15 @@ import {
 export async function generateStaticParams() {
   try {
     const result = await getProducts({ limit: "5" });
-    return result.data.map((product) => ({
-      id: String(product.id),
-    }));
+    if (result.data.length > 0) {
+      return result.data.map((product) => ({
+        id: String(product.id),
+      }));
+    }
   } catch {
-    return [];
+    // Fall back to a placeholder param when database is unavailable at build time
   }
+  return [{ id: "placeholder" }];
 }
 
 interface ProductDetailPageProps {
