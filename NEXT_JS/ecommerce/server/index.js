@@ -24,6 +24,18 @@ try {
   process.exit(1);
 }
 
+function saveProducts() {
+  fs.writeFileSync(productsPath, JSON.stringify(products, null, 2), "utf-8");
+}
+
+function toSlug(name) {
+  return String(name)
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 // GET /products - Filtering (category, subCategory) + Pagination (page, limit)
 app.get("/products", (req, res, next) => {
   try {
@@ -97,6 +109,116 @@ app.get("/products/:id", (req, res, next) => {
     return res.json({
       success: true,
       data: product,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// POST /products - Create a new product
+app.post("/products", (req, res, next) => {
+  try {
+    const { name, description, price, category, stock, image } = req.body;
+
+    if (!name || !description || price == null || !category || stock == null || !image) {
+      return res.status(400).json({
+        success: false,
+        message: "Missing required product fields",
+      });
+    }
+
+    const nextId =
+      products.reduce((max, p) => Math.max(max, Number(p.id) || 0), 0) + 1;
+
+    const newProduct = {
+      id: nextId,
+      name: String(name).trim(),
+      slug: toSlug(name),
+      description: String(description).trim(),
+      price: Number(price),
+      stock: Number.parseInt(String(stock), 10),
+      category: String(category).trim(),
+      subcategory: "general",
+      brand: "Store",
+      image: String(image).trim(),
+      rating: 0,
+      reviewCount: 0,
+      isFeatured: false,
+      isActive: true,
+    };
+
+    products.unshift(newProduct);
+    saveProducts();
+
+    return res.status(201).json({
+      success: true,
+      data: newProduct,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// PUT /products/:id - Update an existing product
+app.put("/products/:id", (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const index = products.findIndex((p) => String(p.id) === String(id));
+
+    if (index === -1) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    const { name, description, price, category, stock, image } = req.body;
+    const existing = products[index];
+
+    const updatedProduct = {
+      ...existing,
+      name: name != null ? String(name).trim() : existing.name,
+      slug: name != null ? toSlug(name) : existing.slug,
+      description:
+        description != null ? String(description).trim() : existing.description,
+      price: price != null ? Number(price) : existing.price,
+      stock:
+        stock != null ? Number.parseInt(String(stock), 10) : existing.stock,
+      category: category != null ? String(category).trim() : existing.category,
+      image: image != null ? String(image).trim() : existing.image,
+    };
+
+    products[index] = updatedProduct;
+    saveProducts();
+
+    return res.json({
+      success: true,
+      data: updatedProduct,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// DELETE /products/:id - Delete an existing product
+app.delete("/products/:id", (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const index = products.findIndex((p) => String(p.id) === String(id));
+
+    if (index === -1) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    products.splice(index, 1);
+    saveProducts();
+
+    return res.json({
+      success: true,
+      message: "Product deleted",
     });
   } catch (err) {
     return next(err);
