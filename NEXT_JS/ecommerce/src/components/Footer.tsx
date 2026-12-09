@@ -32,6 +32,12 @@ export default function Footer() {
               Categories
             </Link>
             <Link
+              href="/about"
+              className="text-slate-600 hover:text-slate-900"
+            >
+              About
+            </Link>
+            <Link
               href="/contact"
               className="text-slate-600 hover:text-slate-900"
             >
