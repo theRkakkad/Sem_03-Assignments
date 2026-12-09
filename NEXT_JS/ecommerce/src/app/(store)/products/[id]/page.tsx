@@ -1,12 +1,13 @@
 import { Suspense } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import BackButton from "@/components/BackButton";
 import AddToCartButton from "@/components/products/AddToCartButton";
 import InteractiveWrapper from "@/components/products/InteractiveWrapper";
+import ProductExtraInfo from "@/components/products/ProductExtraInfo";
 import QuantitySelector from "@/components/products/QuantitySelector";
 import VariantSelector from "@/components/products/VariantSelector";
-import { getProductById } from "@/lib/products";
+import { fetchProductById } from "@/lib/api";
 
 interface ProductDetailPageProps {
   params: Promise<{ id: string }>;
@@ -18,38 +19,23 @@ async function ProductDetailsContent({
   params: ProductDetailPageProps["params"];
 }) {
   const { id } = await params;
-  const product = getProductById(id);
+  const product = await fetchProductById(id);
 
   if (!product) {
-    return (
-      <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 p-8 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Product Not Found</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          No product matched ID <code className="font-mono">{id}</code>.
-        </p>
-        <div className="mt-6">
-          <Link
-            href="/products"
-            className="inline-flex items-center rounded-lg bg-slate-900 px-5 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
-          >
-            Browse All Products
-          </Link>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
   return (
     <div className="space-y-8">
       <InteractiveWrapper>
-        <div className="grid gap-6 sm:grid-cols-[180px_1fr]">
-          <div className="flex items-center justify-center rounded-xl border border-slate-200 bg-white p-6">
+        <div className="grid gap-6 sm:grid-cols-[200px_1fr]">
+          <div className="relative h-48 w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
             <Image
               src={product.image}
               alt={product.name}
-              width={120}
-              height={120}
-              className="object-contain"
+              fill
+              sizes="200px"
+              className="object-cover"
             />
           </div>
 
@@ -68,7 +54,7 @@ async function ProductDetailsContent({
               {product.description}
             </p>
 
-            <div className="flex flex-wrap items-center gap-6 pt-2 text-sm">
+            <div className="flex flex-wrap items-center gap-4 pt-2 text-sm">
               <span className="text-2xl font-bold text-slate-900">
                 ${product.price.toFixed(2)}
               </span>
@@ -84,10 +70,23 @@ async function ProductDetailsContent({
       </InteractiveWrapper>
 
       <div className="space-y-6 rounded-xl border border-slate-200 bg-slate-50 p-6">
-        <VariantSelector variants={product.variants} />
+        <VariantSelector variants={product.variants ?? []} />
         <QuantitySelector />
-        <AddToCartButton productId={product.id} productName={product.name} />
+        <AddToCartButton
+          productId={String(product.id)}
+          productName={product.name}
+        />
       </div>
+
+      <Suspense
+        fallback={
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
+            Loading additional product specifications...
+          </div>
+        }
+      >
+        <ProductExtraInfo product={product} />
+      </Suspense>
     </div>
   );
 }
@@ -99,7 +98,7 @@ export default function ProductDetailPage({
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
       <div className="mb-6 flex items-center justify-between gap-4">
         <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-          Product Details — Server &amp; Client Components
+          Product Details — Express API
         </span>
         <BackButton />
       </div>
