@@ -6,14 +6,34 @@ export interface ProductVariant {
 }
 
 export interface Product {
-  id: string;
+  id: number | string;
   name: string;
+  slug?: string;
   description: string;
   price: number;
-  brand: string;
-  category: string;
-  rating: number;
   stock: number;
+  category: string;
+  subcategory?: string;
+  brand: string;
   image: string;
-  variants: ProductVariant[];
+  rating: number;
+  reviewCount?: number;
+  isFeatured?: boolean;
+  isActive?: boolean;
+  variants?: ProductVariant[];
+}
+
+export interface PaginationInfo {
+  currentPage: number;
+  pageSize: number;
+  totalProducts: number;
+  totalPages: number;
+  hasNextPage: boolean;
+  hasPreviousPage: boolean;
+}
+
+export interface ProductsApiResponse {
+  success: boolean;
+  data: Product[];
+  pagination: PaginationInfo;
 }
