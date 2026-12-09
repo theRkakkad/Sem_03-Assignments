@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import TiltCard3D from "@/components/ui/TiltCard3D";
 import type { Product } from "@/types/product";
 
 interface ProductFiltersProps {
@@ -121,38 +122,39 @@ export default function ProductFilters({
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => (
-            <Link
-              key={product.id}
-              href={`/products/${product.id}`}
-              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-colors hover:border-emerald-300"
-            >
-              <div>
-                <div className="relative mb-4 h-44 w-full overflow-hidden rounded-lg bg-slate-100">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover"
-                  />
+            <TiltCard3D key={product.id}>
+              <Link
+                href={`/products/${product.id}`}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:border-emerald-300 hover:shadow-xl"
+              >
+                <div>
+                  <div className="relative mb-4 h-44 w-full overflow-hidden rounded-xl bg-slate-100">
+                    <Image
+                      src={product.image}
+                      alt={product.name}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                    {product.brand} · {product.category}
+                  </p>
+                  <h2 className="mt-1 line-clamp-2 text-base font-semibold text-slate-900 group-hover:text-emerald-700">
+                    {product.name}
+                  </h2>
                 </div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                  {product.brand} · {product.category}
-                </p>
-                <h2 className="mt-1 line-clamp-2 text-base font-semibold text-slate-900">
-                  {product.name}
-                </h2>
-              </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
-                <span className="font-bold text-slate-900">
-                  ${product.price.toFixed(2)}
-                </span>
-                <span className="text-xs text-slate-600">
-                  ★ {product.rating} · Stock: {product.stock}
-                </span>
-              </div>
-            </Link>
+                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
+                  <span className="font-bold text-slate-900">
+                    ${product.price.toFixed(2)}
+                  </span>
+                  <span className="text-xs text-slate-600">
+                    ★ {product.rating} · Stock: {product.stock}
+                  </span>
+                </div>
+              </Link>
+            </TiltCard3D>
           ))}
         </div>
       )}

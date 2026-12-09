@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import BackButton from "@/components/BackButton";
@@ -7,6 +8,7 @@ import InteractiveWrapper from "@/components/products/InteractiveWrapper";
 import ProductExtraInfo from "@/components/products/ProductExtraInfo";
 import QuantitySelector from "@/components/products/QuantitySelector";
 import VariantSelector from "@/components/products/VariantSelector";
+import TiltCard3D from "@/components/ui/TiltCard3D";
 import {
   getProductById,
   getProducts,
@@ -35,6 +37,7 @@ async function ProductDetailsContent({
 }: {
   params: ProductDetailPageProps["params"];
 }) {
+  await connection();
   const { id } = await params;
   const product = await getProductById(id);
 
@@ -46,15 +49,17 @@ async function ProductDetailsContent({
     <div className="space-y-8">
       <InteractiveWrapper>
         <div className="grid gap-6 sm:grid-cols-[200px_1fr]">
-          <div className="relative h-48 w-full overflow-hidden rounded-xl border border-slate-200 bg-white">
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              sizes="200px"
-              className="object-cover"
-            />
-          </div>
+          <TiltCard3D>
+            <div className="relative h-48 w-full overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="200px"
+                className="object-cover"
+              />
+            </div>
+          </TiltCard3D>
 
           <div className="space-y-3">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-emerald-700">

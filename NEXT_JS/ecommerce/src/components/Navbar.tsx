@@ -7,7 +7,7 @@ export default function Navbar() {
     process.env.NEXT_PUBLIC_STORE_NAME || "My E-commerce Store";
 
   return (
-    <header className="border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <Link href="/" className="flex items-center gap-3">
           <Image

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
 import { getProducts } from "@/lib/services/product.service";
@@ -14,6 +15,7 @@ async function AdminProductsTable({
 }: {
   searchParams: AdminProductsPageProps["searchParams"];
 }) {
+  await connection();
   const { page } = await searchParams;
   const { data: products, pagination } = await getProducts({
     page,

@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { connection } from "next/server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductForm from "@/components/admin/ProductForm";
@@ -13,6 +14,7 @@ async function EditProductFormLoader({
 }: {
   params: EditProductPageProps["params"];
 }) {
+  await connection();
   const { id } = await params;
   const product = await getProductById(id);
 
