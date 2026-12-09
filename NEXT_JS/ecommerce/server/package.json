@@ -2,6 +2,7 @@
   "name": "ecommerce-server",
   "version": "1.0.0",
   "private": true,
+  "type": "module",
   "description": "Express API server for the Next.js E-commerce application",
   "main": "index.js",
   "scripts": {

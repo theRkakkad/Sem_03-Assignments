@@ -1,6 +1,10 @@
-const express = require("express");
-const fs = require("fs");
-const path = require("path");
+import express from "express";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -100,6 +104,7 @@ app.get("/products/:id", (req, res, next) => {
 });
 
 // Error-handling middleware
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err, req, res, _next) => {
   console.error("Server error:", err);
   res.status(500).json({
