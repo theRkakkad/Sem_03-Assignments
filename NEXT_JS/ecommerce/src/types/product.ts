@@ -21,6 +21,8 @@ export interface Product {
   isFeatured?: boolean;
   isActive?: boolean;
   variants?: ProductVariant[];
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface PaginationInfo {
