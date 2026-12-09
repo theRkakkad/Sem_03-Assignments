@@ -29,7 +29,7 @@ export async function fetchProducts(
   const queryString = query.toString();
   const url = `${baseUrl}/products${queryString ? `?${queryString}` : ""}`;
 
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { next: { revalidate: 60 } });
 
   if (!response.ok) {
     throw new Error("Unable to fetch products from API.");
@@ -42,7 +42,7 @@ export async function fetchProductById(id: string): Promise<Product | null> {
   const baseUrl = getApiBaseUrl();
   const url = `${baseUrl}/products/${encodeURIComponent(id)}`;
 
-  const response = await fetch(url, { cache: "no-store" });
+  const response = await fetch(url, { next: { revalidate: 60 } });
 
   if (response.status === 404) {
     return null;
