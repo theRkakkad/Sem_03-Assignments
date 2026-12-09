@@ -15,7 +15,7 @@ function NavigationLinks() {
   const pathname = usePathname();
 
   return (
-    <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-2">
+    <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-1.5">
       {navItems.map((item) => {
         const isActive =
           item.href === "/"
@@ -26,10 +26,10 @@ function NavigationLinks() {
           <Link
             key={item.href}
             href={item.href}
-            className={`rounded-lg px-3.5 py-2 text-sm font-medium transition-colors ${
+            className={`rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ${
               isActive
-                ? "bg-slate-900 text-white"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                ? "bg-stone-900 text-[#FAF9F6] shadow-xs"
+                : "text-stone-600 hover:bg-stone-200/60 hover:text-stone-900"
             }`}
           >
             {item.label}
@@ -44,12 +44,12 @@ export default function Navigation() {
   return (
     <Suspense
       fallback={
-        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-2">
+        <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-1.5">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600"
+              className="rounded-full px-4 py-1.5 text-sm font-medium text-stone-600"
             >
               {item.label}
             </Link>

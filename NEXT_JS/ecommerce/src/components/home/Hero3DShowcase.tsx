@@ -27,22 +27,22 @@ export default function Hero3DShowcase({ products }: Hero3DShowcaseProps) {
     <div className="relative mx-auto w-full max-w-sm perspective-1000">
       <div
         aria-hidden="true"
-        className="animate-glow-pulse absolute -inset-4 rounded-3xl bg-gradient-to-tr from-emerald-500/30 via-teal-400/20 to-indigo-500/30 blur-2xl"
+        className="animate-glow-pulse absolute -inset-5 rounded-3xl bg-gradient-to-tr from-[#D97757]/25 via-amber-200/20 to-stone-400/20 blur-2xl"
       />
 
       <TiltCard3D className="animate-float-slow">
-        <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-slate-900/90 p-5 text-white shadow-2xl backdrop-blur-xl">
+        <div className="relative overflow-hidden rounded-3xl border border-stone-200/90 bg-white/95 p-5 text-stone-900 shadow-[0_24px_60px_-15px_rgba(28,25,23,0.14)] backdrop-blur-xl">
           <div className="mb-4 flex items-center justify-between text-xs">
-            <span className="rounded-full bg-emerald-500/20 px-2.5 py-1 font-semibold text-emerald-300">
+            <span className="rounded-full bg-[#F4EFEA] px-3 py-1 font-semibold text-[#B85D3B]">
               {current.category}
             </span>
-            <span className="font-mono text-slate-300">
+            <span className="font-mono text-stone-500">
               ★ {current.rating}
             </span>
           </div>
 
-          <Link href={`/products/${current.id}`} className="block group">
-            <div className="relative h-56 w-full overflow-hidden rounded-xl bg-slate-800">
+          <Link href={`/products/${current.id}`} className="group block">
+            <div className="relative h-56 w-full overflow-hidden rounded-2xl bg-[#F4F1EA]">
               <Image
                 src={current.image}
                 alt={current.name}
@@ -53,24 +53,24 @@ export default function Hero3DShowcase({ products }: Hero3DShowcaseProps) {
             </div>
 
             <div className="mt-4">
-              <p className="text-xs font-medium uppercase tracking-wider text-emerald-400">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B85D3B]">
                 {current.brand}
               </p>
-              <h3 className="mt-1 line-clamp-1 text-lg font-bold text-white">
+              <h3 className="mt-1 line-clamp-1 font-serif text-xl font-semibold text-stone-900">
                 {current.name}
               </h3>
-              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-3">
-                <span className="text-xl font-bold text-white">
+              <div className="mt-3.5 flex items-center justify-between border-t border-stone-100 pt-3.5">
+                <span className="font-mono text-lg font-bold text-stone-900">
                   ${current.price.toFixed(2)}
                 </span>
-                <span className="rounded-lg bg-white/10 px-3 py-1.5 text-xs font-semibold text-white transition-colors group-hover:bg-emerald-500 group-hover:text-slate-950">
-                  View Details →
+                <span className="rounded-full bg-stone-900 px-3.5 py-1.5 text-xs font-medium text-[#FAF9F6] transition-colors group-hover:bg-[#C26D4A]">
+                  Inspect Piece →
                 </span>
               </div>
             </div>
           </Link>
 
-          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
+          <div className="mt-4 flex items-center justify-between border-t border-stone-100 pt-3">
             <div className="flex gap-1.5">
               {products.map((p, idx) => (
                 <button
@@ -78,10 +78,10 @@ export default function Hero3DShowcase({ products }: Hero3DShowcaseProps) {
                   type="button"
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Show ${p.name}`}
-                  className={`h-2 rounded-full transition-all ${
+                  className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === activeIndex
-                      ? "w-6 bg-emerald-400"
-                      : "w-2 bg-white/25 hover:bg-white/50"
+                      ? "w-6 bg-[#D97757]"
+                      : "w-1.5 bg-stone-300 hover:bg-stone-400"
                   }`}
                 />
               ))}
@@ -89,9 +89,9 @@ export default function Hero3DShowcase({ products }: Hero3DShowcaseProps) {
             <button
               type="button"
               onClick={handleNext}
-              className="text-xs font-semibold text-emerald-300 hover:text-emerald-200"
+              className="text-xs font-semibold text-stone-600 transition-colors hover:text-[#B85D3B]"
             >
-              Next Item →
+              Next in collection →
             </button>
           </div>
         </div>
