@@ -1,53 +1,169 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { products } from "@/lib/products";
+import { fetchProducts } from "@/lib/api";
 
 interface ProductsPageProps {
   searchParams: Promise<{
-    search?: string;
+    category?: string;
+    subCategory?: string;
     page?: string;
-    sort?: string;
+    limit?: string;
   }>;
 }
 
-async function SearchParamsDisplay({
+function buildPageHref(
+  pageNumber: number,
+  category?: string,
+  subCategory?: string
+): string {
+  const query = new URLSearchParams();
+  if (category) query.set("category", category);
+  if (subCategory) query.set("subCategory", subCategory);
+  query.set("page", String(pageNumber));
+  return `/products?${query.toString()}`;
+}
+
+async function ProductsList({
   searchParams,
 }: {
   searchParams: ProductsPageProps["searchParams"];
 }) {
-  const { search, page, sort } = await searchParams;
+  const { category, subCategory, page, limit } = await searchParams;
+  const { data: products, pagination } = await fetchProducts({
+    category,
+    subCategory,
+    page,
+    limit,
+  });
 
   return (
-    <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6">
-      <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-700">
-        Received Search Parameters
-      </h2>
-      <dl className="mt-4 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
-          <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
-            search
-          </dt>
-          <dd className="mt-1 font-mono text-sm font-semibold text-slate-900">
-            {search || "Not provided"}
-          </dd>
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-5 py-3.5 text-sm text-slate-600">
+        <div>
+          Showing{" "}
+          <span className="font-semibold text-slate-900">
+            {products.length}
+          </span>{" "}
+          of{" "}
+          <span className="font-semibold text-slate-900">
+            {pagination.totalProducts}
+          </span>{" "}
+          products
+          {category && (
+            <span>
+              {" "}
+              in <strong className="text-slate-900">{category}</strong>
+            </span>
+          )}
+          {subCategory && (
+            <span>
+              {" "}
+              / <strong className="text-slate-900">{subCategory}</strong>
+            </span>
+          )}
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
-          <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
-            page
-          </dt>
-          <dd className="mt-1 font-mono text-sm font-semibold text-slate-900">
-            {page || "Not provided"}
-          </dd>
+        <div className="text-xs font-medium text-slate-500">
+          Page {pagination.currentPage} of {pagination.totalPages}
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
-          <dt className="text-xs font-medium uppercase tracking-wider text-slate-500">
-            sort
-          </dt>
-          <dd className="mt-1 font-mono text-sm font-semibold text-slate-900">
-            {sort || "Not provided"}
-          </dd>
+      </div>
+
+      {products.length === 0 ? (
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-8 text-center">
+          <p className="text-base font-semibold text-slate-900">
+            No products matched these filters.
+          </p>
+          <p className="mt-1 text-sm text-slate-600">
+            Try clearing your category or subcategory filter.
+          </p>
+          <div className="mt-4">
+            <Link
+              href="/products"
+              className="inline-flex rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            >
+              View All Products
+            </Link>
+          </div>
         </div>
-      </dl>
+      ) : (
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <Link
+              key={product.id}
+              href={`/products/${product.id}`}
+              className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-xs transition-colors hover:border-emerald-300"
+            >
+              <div>
+                <div className="relative mb-4 h-44 w-full overflow-hidden rounded-lg bg-slate-100">
+                  <Image
+                    src={product.image}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                  {product.brand} · {product.category}
+                </p>
+                <h2 className="mt-1 line-clamp-2 text-base font-semibold text-slate-900">
+                  {product.name}
+                </h2>
+              </div>
+
+              <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
+                <span className="font-bold text-slate-900">
+                  ${product.price.toFixed(2)}
+                </span>
+                <span className="text-xs text-slate-600">
+                  ★ {product.rating} · Stock: {product.stock}
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      )}
+
+      <div className="flex items-center justify-between border-t border-slate-200 pt-6">
+        {pagination.hasPreviousPage ? (
+          <Link
+            href={buildPageHref(
+              pagination.currentPage - 1,
+              category,
+              subCategory
+            )}
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            ← Previous
+          </Link>
+        ) : (
+          <span className="rounded-lg border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-400">
+            ← Previous
+          </span>
+        )}
+
+        <span className="text-sm text-slate-600">
+          Page <strong>{pagination.currentPage}</strong> of{" "}
+          <strong>{pagination.totalPages}</strong>
+        </span>
+
+        {pagination.hasNextPage ? (
+          <Link
+            href={buildPageHref(
+              pagination.currentPage + 1,
+              category,
+              subCategory
+            )}
+            className="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Next →
+          </Link>
+        ) : (
+          <span className="rounded-lg border border-slate-200 bg-slate-100 px-4 py-2 text-sm font-medium text-slate-400">
+            Next →
+          </span>
+        )}
+      </div>
     </div>
   );
 }
@@ -55,87 +171,26 @@ async function SearchParamsDisplay({
 export default function ProductsPage({ searchParams }: ProductsPageProps) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
-          <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
-            Store Catalog &amp; Search Parameters
-          </span>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
-            Products
-          </h1>
-          <p className="mt-3 text-base leading-relaxed text-slate-600">
-            This route (<code>/products</code>) reads URL query parameters via{" "}
-            <code>searchParams</code> and displays their values without
-            performing real filtering, sorting, or pagination.
-          </p>
+      <span className="inline-block rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-emerald-700">
+        Express API Catalog
+      </span>
+      <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900">
+        Products
+      </h1>
+      <p className="mt-2 mb-6 text-base leading-relaxed text-slate-600">
+        Server-fetched products with category filtering and pagination from the
+        Express backend.
+      </p>
 
-          <Suspense
-            fallback={
-              <div className="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
-                Loading search parameters...
-              </div>
-            }
-          >
-            <SearchParamsDisplay searchParams={searchParams} />
-          </Suspense>
-
-          <div className="mt-6 flex flex-wrap gap-2">
-            <Link
-              href="/products"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              No params
-            </Link>
-            <Link
-              href="/products?search=iphone"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              ?search=iphone
-            </Link>
-            <Link
-              href="/products?page=2"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              ?page=2
-            </Link>
-            <Link
-              href="/products?sort=price"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              ?sort=price
-            </Link>
-            <Link
-              href="/products?search=iphone&page=2&sort=price"
-              className="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
-            >
-              ?search=iphone&amp;page=2&amp;sort=price
-            </Link>
+      <Suspense
+        fallback={
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-6 text-sm text-slate-500">
+            Loading products...
           </div>
-
-          <div className="mt-8 grid gap-4 sm:grid-cols-3">
-            {products.map((product) => (
-              <Link
-                key={product.id}
-                href={`/products/${product.id}`}
-                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-emerald-300 hover:bg-emerald-50/40"
-              >
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-                    {product.brand} · {product.category}
-                  </p>
-                  <h3 className="mt-1 text-base font-semibold text-slate-900">
-                    {product.name}
-                  </h3>
-                </div>
-                <div className="mt-4 flex items-center justify-between border-t border-slate-200 pt-3">
-                  <span className="text-sm font-semibold text-slate-900">
-                    ${product.price.toFixed(2)}
-                  </span>
-                  <span className="text-xs text-slate-500">
-                    /products/{product.id}
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-      </div>
+        }
+      >
+        <ProductsList searchParams={searchParams} />
+      </Suspense>
+    </div>
   );
 }

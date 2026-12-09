@@ -1,24 +1,36 @@
 import Link from "next/link";
 
 const categories = [
-  { label: "Electronics", href: "/categories/electronics" },
-  { label: "Clothing", href: "/shop/clothing" },
-  { label: "Accessories", href: "/shop/accessories" },
-  { label: "Home & Living", href: "/shop/home-and-living" },
+  { label: "All Products", href: "/products" },
+  { label: "Electronics", href: "/products?category=electronics" },
+  { label: "Clothing", href: "/products?category=clothing" },
+  { label: "Accessories", href: "/products?category=accessories" },
+  { label: "Home", href: "/products?category=home" },
 ];
 
 const subcategories = [
-  { label: "Mobile", href: "/categories/electronics/mobile" },
-  { label: "Laptops", href: "/shop/electronics/laptops" },
-  { label: "Headphones", href: "/shop/electronics/headphones" },
-  { label: "Smart Watches", href: "/shop/electronics/smart-watches" },
+  {
+    label: "Mobile",
+    href: "/products?category=electronics&subCategory=mobile",
+  },
+  {
+    label: "Laptops",
+    href: "/products?category=electronics&subCategory=laptops",
+  },
+  {
+    label: "Tablets",
+    href: "/products?category=electronics&subCategory=tablets",
+  },
+  {
+    label: "Monitors",
+    href: "/products?category=electronics&subCategory=monitors",
+  },
 ];
 
 const brands = [
-  { label: "Apple", href: "/products?search=apple" },
-  { label: "Samsung", href: "/products?search=samsung" },
-  { label: "Sony", href: "/products?search=sony" },
-  { label: "Dell", href: "/products?search=dell" },
+  { label: "Categories Directory", href: "/categories" },
+  { label: "Electronics Hierarchy", href: "/categories/electronics" },
+  { label: "Mobile Subcategory", href: "/categories/electronics/mobile" },
 ];
 
 export default function ProductSidebar() {
@@ -45,7 +57,7 @@ export default function ProductSidebar() {
 
         <div className="border-t border-slate-100 pt-5">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-            Subcategories
+            Electronics Subcategories
           </h2>
           <ul className="mt-3 space-y-1.5">
             {subcategories.map((item) => (
@@ -63,7 +75,7 @@ export default function ProductSidebar() {
 
         <div className="border-t border-slate-100 pt-5">
           <h2 className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-            Brands
+            Browse Routes
           </h2>
           <ul className="mt-3 space-y-1.5">
             {brands.map((item) => (
