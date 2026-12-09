@@ -78,7 +78,7 @@ function escapeRegex(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
-// GET /products - Filtering (category, subCategory) + Pagination (page, limit)
+// GET /products
 app.get("/products", async (req, res, next) => {
   try {
     const { category, subCategory, page, limit } = req.query;
@@ -136,7 +136,7 @@ app.get("/products", async (req, res, next) => {
   }
 });
 
-// GET /products/:id - Product detail by MongoDB ObjectId
+// GET /products/:id
 app.get("/products/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -164,7 +164,7 @@ app.get("/products/:id", async (req, res, next) => {
   }
 });
 
-// POST /products - Create a new product in MongoDB
+// POST /product
 app.post("/products", async (req, res, next) => {
   try {
     const { name, description, price, category, stock, image } = req.body;
@@ -202,7 +202,7 @@ app.post("/products", async (req, res, next) => {
   }
 });
 
-// PUT /products/:id - Update an existing product in MongoDB
+// PUT /products/:id
 app.put("/products/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -249,7 +249,7 @@ app.put("/products/:id", async (req, res, next) => {
   }
 });
 
-// DELETE /products/:id - Delete an existing product from MongoDB
+// DELETE /products/:id
 app.delete("/products/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
@@ -277,8 +277,6 @@ app.delete("/products/:id", async (req, res, next) => {
   }
 });
 
-// Error-handling middleware
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 app.use((err, req, res, _next) => {
   console.error("Server error:", err);
   res.status(500).json({

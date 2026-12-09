@@ -1,7 +1,11 @@
 import { Suspense } from "react";
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 
 async function AccountRequestInfo() {
+  // `new Date()` must run after request data is awaited, otherwise the
+  // prerender bails out with "unstable value new Date() while prerendering".
+  await connection();
   const cookieStore = await cookies();
   const theme = cookieStore.get("theme")?.value ?? "default";
   const renderedAt = new Date().toISOString();
