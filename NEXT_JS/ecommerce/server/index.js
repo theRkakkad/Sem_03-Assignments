@@ -1,0 +1,113 @@
+const express = require("express");
+const fs = require("fs");
+const path = require("path");
+
+const app = express();
+const PORT = process.env.PORT || 4000;
+
+app.use(express.json());
+
+// Load existing 6,853-product dataset without duplicating it
+const productsPath = path.join(__dirname, "..", "products.json");
+let products = [];
+
+try {
+  const rawData = fs.readFileSync(productsPath, "utf-8");
+  products = JSON.parse(rawData);
+  console.log(`Loaded ${products.length} products from products.json`);
+} catch (err) {
+  console.error("Failed to load products.json:", err.message);
+  process.exit(1);
+}
+
+// GET /products - Filtering (category, subCategory) + Pagination (page, limit)
+app.get("/products", (req, res, next) => {
+  try {
+    const { category, subCategory, page, limit } = req.query;
+
+    let filtered = products;
+
+    if (typeof category === "string" && category.trim() !== "") {
+      const targetCategory = category.trim().toLowerCase();
+      filtered = filtered.filter(
+        (p) => String(p.category || "").toLowerCase() === targetCategory
+      );
+    }
+
+    if (typeof subCategory === "string" && subCategory.trim() !== "") {
+      const targetSubCategory = subCategory.trim().toLowerCase();
+      filtered = filtered.filter(
+        (p) => String(p.subcategory || "").toLowerCase() === targetSubCategory
+      );
+    }
+
+    const parsedPage = Number.parseInt(String(page || "1"), 10);
+    const parsedLimit = Number.parseInt(String(limit || "12"), 10);
+
+    const pageSize =
+      Number.isNaN(parsedLimit) || parsedLimit < 1
+        ? 12
+        : Math.min(parsedLimit, 100);
+
+    const totalProducts = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(totalProducts / pageSize));
+
+    const currentPage =
+      Number.isNaN(parsedPage) || parsedPage < 1
+        ? 1
+        : Math.min(parsedPage, totalPages);
+
+    const startIndex = (currentPage - 1) * pageSize;
+    const data = filtered.slice(startIndex, startIndex + pageSize);
+
+    res.json({
+      success: true,
+      data,
+      pagination: {
+        currentPage,
+        pageSize,
+        totalProducts,
+        totalPages,
+        hasNextPage: currentPage < totalPages,
+        hasPreviousPage: currentPage > 1,
+      },
+    });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// GET /products/:id - Product detail by ID
+app.get("/products/:id", (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const product = products.find((p) => String(p.id) === String(id));
+
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    return res.json({
+      success: true,
+      data: product,
+    });
+  } catch (err) {
+    return next(err);
+  }
+});
+
+// Error-handling middleware
+app.use((err, req, res, _next) => {
+  console.error("Server error:", err);
+  res.status(500).json({
+    success: false,
+    message: "Internal server error",
+  });
+});
+
+app.listen(PORT, () => {
+  console.log(`Express API server running on http://localhost:${PORT}`);
+});
