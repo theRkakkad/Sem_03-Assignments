@@ -69,8 +69,7 @@ export default function StoreOptionalCatchAllPage({
   params,
 }: StoreOptionalCatchAllPageProps) {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+    <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
         <div className="mb-6">
           <Link
             href="/"
@@ -117,6 +116,5 @@ export default function StoreOptionalCatchAllPage({
           </div>
         </div>
       </div>
-    </main>
   );
 }

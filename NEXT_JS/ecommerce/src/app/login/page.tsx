@@ -2,8 +2,7 @@ import Link from "next/link";
 
 export default function LoginPage() {
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900">
-      <div className="mx-auto max-w-md px-6 py-16 sm:px-8">
+    <div className="mx-auto max-w-md px-6 py-16 sm:px-8">
         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
           <span className="inline-block rounded-full bg-amber-50 px-3 py-1 text-xs font-medium text-amber-800">
             Server-Side Redirect Destination
@@ -26,6 +25,5 @@ export default function LoginPage() {
           </div>
         </div>
       </div>
-    </main>
   );
 }
