@@ -1,9 +1,13 @@
 import Link from "next/link";
+import Navigation from "@/components/Navigation";
 
 export default function MobileCategoryPage() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
+        <div className="mb-8 border-b border-slate-200 pb-6">
+          <Navigation />
+        </div>
         <div className="mb-6 flex flex-wrap items-center gap-3 text-sm">
           <Link href="/" className="font-medium text-emerald-700 hover:underline">
             Home

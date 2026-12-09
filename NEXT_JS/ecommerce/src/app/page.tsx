@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Navigation from "@/components/Navigation";
 
 const featuredProducts = [
   {
@@ -31,24 +32,28 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-5xl px-6 py-12 sm:px-8 sm:py-16">
-        {/* Store Identity */}
-        <header className="flex items-center gap-4 border-b border-slate-200 pb-8">
-          <Image
-            src="/images/logo.png"
-            alt={`${storeName} logo`}
-            width={52}
-            height={52}
-            priority
-            className="rounded-xl border border-slate-200 bg-white object-contain p-1 shadow-xs"
-          />
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
-              Online Storefront
-            </p>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-              {storeName}
-            </h1>
+        {/* Store Identity & Navigation */}
+        <header className="flex flex-col gap-4 border-b border-slate-200 pb-8 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            <Image
+              src="/images/logo.png"
+              alt={`${storeName} logo`}
+              width={52}
+              height={52}
+              priority
+              className="rounded-xl border border-slate-200 bg-white object-contain p-1 shadow-xs"
+            />
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-700">
+                Online Storefront
+              </p>
+              <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                {storeName}
+              </h1>
+            </div>
           </div>
+
+          <Navigation />
         </header>
 
         {/* Hero Section */}

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Navigation from "@/components/Navigation";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -16,13 +17,8 @@ export default async function ProductsPage({
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900">
       <div className="mx-auto max-w-4xl px-6 py-12 sm:px-8 sm:py-16">
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="text-sm font-medium text-emerald-700 hover:underline"
-          >
-            ← Back to Home
-          </Link>
+        <div className="mb-8 border-b border-slate-200 pb-6">
+          <Navigation />
         </div>
 
         <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs sm:p-10">
