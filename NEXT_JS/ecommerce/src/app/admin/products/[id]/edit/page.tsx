@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ProductForm from "@/components/admin/ProductForm";
-import { fetchProductById } from "@/lib/api";
+import { getProductById } from "@/lib/services/product.service";
 
 interface EditProductPageProps {
   params: Promise<{ id: string }>;
@@ -14,7 +14,7 @@ async function EditProductFormLoader({
   params: EditProductPageProps["params"];
 }) {
   const { id } = await params;
-  const product = await fetchProductById(id);
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();

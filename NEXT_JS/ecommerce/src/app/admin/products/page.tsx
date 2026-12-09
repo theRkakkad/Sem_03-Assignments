@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import DeleteProductButton from "@/components/admin/DeleteProductButton";
-import { fetchProducts } from "@/lib/api";
+import { getProducts } from "@/lib/services/product.service";
 
 interface AdminProductsPageProps {
   searchParams: Promise<{
@@ -15,7 +15,7 @@ async function AdminProductsTable({
   searchParams: AdminProductsPageProps["searchParams"];
 }) {
   const { page } = await searchParams;
-  const { data: products, pagination } = await fetchProducts({
+  const { data: products, pagination } = await getProducts({
     page,
     limit: "12",
   });

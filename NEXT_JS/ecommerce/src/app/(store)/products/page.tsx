@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import ProductFilters from "@/components/products/ProductFilters";
-import { fetchProducts } from "@/lib/api";
+import { getProducts } from "@/lib/services/product.service";
 
 interface ProductsPageProps {
   searchParams: Promise<{
@@ -30,7 +30,7 @@ async function ProductsList({
   searchParams: ProductsPageProps["searchParams"];
 }) {
   const { category, subCategory, page, limit } = await searchParams;
-  const { data: products, pagination } = await fetchProducts({
+  const { data: products, pagination } = await getProducts({
     category,
     subCategory,
     page,

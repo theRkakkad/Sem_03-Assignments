@@ -7,13 +7,20 @@ import InteractiveWrapper from "@/components/products/InteractiveWrapper";
 import ProductExtraInfo from "@/components/products/ProductExtraInfo";
 import QuantitySelector from "@/components/products/QuantitySelector";
 import VariantSelector from "@/components/products/VariantSelector";
-import { fetchProductById, fetchProducts } from "@/lib/api";
+import {
+  getProductById,
+  getProducts,
+} from "@/lib/services/product.service";
 
 export async function generateStaticParams() {
-  const result = await fetchProducts({ limit: "5" });
-  return result.data.map((product) => ({
-    id: String(product.id),
-  }));
+  try {
+    const result = await getProducts({ limit: "5" });
+    return result.data.map((product) => ({
+      id: String(product.id),
+    }));
+  } catch {
+    return [];
+  }
 }
 
 interface ProductDetailPageProps {
@@ -26,7 +33,7 @@ async function ProductDetailsContent({
   params: ProductDetailPageProps["params"];
 }) {
   const { id } = await params;
-  const product = await fetchProductById(id);
+  const product = await getProductById(id);
 
   if (!product) {
     notFound();
