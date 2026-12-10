@@ -44,6 +44,7 @@ const productSchema = new mongoose.Schema(
     stock: { type: Number, default: 0, min: 0 },
     category: { type: String, trim: true, default: "General" },
     subcategory: { type: String, trim: true },
+    legacyId: { type: Number, index: true },
     brand: { type: String, trim: true, default: "Store" },
     image: { type: String, trim: true, default: "/images/logo.png" },
     rating: { type: Number, default: 0 },
@@ -59,6 +60,7 @@ const Product =
 
 function normalize(item) {
   return {
+    legacyId: Number.isFinite(Number(item.id)) ? Number(item.id) : undefined,
     name: String(item.name ?? "Untitled product").trim(),
     slug: String(item.slug ?? "").trim() || undefined,
     description: String(item.description ?? "").trim(),

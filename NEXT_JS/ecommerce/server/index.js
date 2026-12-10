@@ -32,6 +32,7 @@ const productSchema = new mongoose.Schema(
     stock: { type: Number, default: 0, min: 0 },
     category: { type: String, trim: true, default: "General" },
     subcategory: { type: String, trim: true },
+    legacyId: { type: Number, index: true },
     brand: { type: String, trim: true, default: "Store" },
     image: { type: String, trim: true, default: "/images/logo.png" },
     rating: { type: Number, default: 0, min: 0, max: 5 },
@@ -140,14 +141,11 @@ app.get("/products", async (req, res, next) => {
 app.get("/products/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      return res.status(404).json({
-        success: false,
-        message: "Product not found",
-      });
-    }
-
-    const doc = await Product.findById(id).lean();
+    const numericId = Number(id);
+    const doc =
+      mongoose.Types.ObjectId.isValid(id) && String(numericId) !== id
+        ? await Product.findById(id).lean()
+        : await Product.findOne({ legacyId: numericId }).lean();
     if (!doc) {
       return res.status(404).json({
         success: false,
